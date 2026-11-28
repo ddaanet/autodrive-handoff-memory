@@ -1,10 +1,10 @@
 ---
 name: vibe-plugin-portability
-description: "Vibe 3.0.1 exposes only `post_agent`/`pre_tool`/`post_tool` hooks (no SessionStart/UserPromptSubmit/PreCompact); the Claude adapter refuses mods and passes hook matchers through unrenamed; AGENTS.md splices verbatim (no `@` import), CLAUDE.md is never read, there is no native memory; skills are `autodrive_handoff:`-style, manifest name with `-` to `_`"
+description: "Vibe 3.0.1 exposes only `post_agent`/`pre_tool`/`post_tool` hooks (no SessionStart/UserPromptSubmit/PreCompact); the Claude adapter refuses mods and passes hook matchers through unrenamed; AGENTS.md splices verbatim (no `@` import), CLAUDE.md is never read, there is no native memory; skills are `autodrive_handoff:`-style, manifest name with `-` to `_`; a Claude-format tree in `~/.vibe/plugins/` loads, but a symlink into the Claude plugin cache dangles after an update"
 metadata:
   node_type: memory
   type: reference
-  modified: 2026-11-28T14:22:58.239Z
+  modified: 2026-11-28T16:25:57.156Z
   originSessionId: f7b4209c-bff7-48f6-91df-c34f37e4b0a8
 ---
 
@@ -41,6 +41,11 @@ Verified 2026-11-22 against mistral-vibe 3.0.1 (`vibe/core/hooks/models.py`,
   `_`** (`_typescript_identifier` in `_native.py`): `autodrive-handoff`'s skills
   are `autodrive_handoff:handoff`, not `autodrive-handoff:`. Cross-references
   between ported skills must use that spelling.
+- **A Claude-format plugin tree under `~/.vibe/plugins/` loads through the
+  foreign adapter**, its skills under `{namespace}:{name}` (probed live
+  2026-11-23 with gitlore). Do not put it there by symlinking Claude Code's
+  plugin cache: the target is a versioned directory Claude Code prunes on
+  update, so the link dangles. Install a copy or a native port.
 - **No native memory system**: nothing in config, nothing in the harness; the
   out-of-tree store (gitlore) is the only durable carrier. `claude -p` refuses
   to reproduce its own memory prompt section, but the content is not needed —
